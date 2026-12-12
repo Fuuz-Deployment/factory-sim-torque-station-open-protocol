@@ -53,7 +53,7 @@ Torque and angle are drawn around their targets, and `NokRate` of them land outs
 ## Run it
 
 ```
-docker compose -f apps/openprotocol-torque/docker-compose.yml up -d --build   # from sims/
+docker compose up -d --build            # from source, on the plant-floor network
 npm test -w apps/openprotocol-torque                                         # end to end over TCP
 ```
 
