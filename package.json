@@ -1,5 +1,5 @@
 {
-  "name": ".",
+  "name": "factory-sim-torque-station-open-protocol",
   "version": "1.1.0",
   "private": true,
   "type": "module",
@@ -17,6 +17,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Fuuz-Deployment/."
+    "url": "https://github.com/Fuuz-Deployment/factory-sim-torque-station-open-protocol"
   }
 }
