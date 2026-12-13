@@ -30,7 +30,16 @@
         "body": "Factory Sim Torque Station (Open Protocol) Package adds the devices, data flows and Torque Station Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: a wheel hub and suspension, the joint a nutrunner fastens. Photo: Zoshua Colah on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: a socket on a torque tool. Photo: Jorge Campos on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
