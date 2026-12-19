@@ -15,10 +15,10 @@ also force NOKs, tool faults and a worn socket on demand to show how Fuuz reacts
 
 | From | Endpoint |
 |---|---|
-| plant-floor network (Fuuz gateway) | `tcp://openprotocol-torque:4545` (172.30.0.101) |
+| the Fuuz gateway (in Docker) | `tcp://host.docker.internal:4545` |
 | this computer | `tcp://localhost:4545`; config UI and control API on http://localhost:7101 |
 
-Fuuz package: **Plant Sim Torque Station (Open Protocol)** (`simsTorque`, [../../fuuz](../../fuuz/README.md)). It adds
+Fuuz package: **Plant Sim Torque Station (Open Protocol)** (`simsTorque`, the `.fuuz` file at the repo root). It adds
 the `simsTorqueSt10` TCP socket device, the Edge flows that hold the session (`simsTorqueOpenProtocol`,
 `simsTorqueKeepAlive`), the command flow `simsTorqueCommand` and a live dashboard.
 
@@ -52,9 +52,17 @@ Torque and angle are drawn around their targets, and `NokRate` of them land outs
 
 ## Run it
 
+Install: the fuuz-sim installer (Factory Simulation Suite) for Windows, macOS and Linux runs this simulator; pick
+Torque controller (Open Protocol) in the setup wizard and turn it on in the dashboard. It starts with
+`install/sim.json`'s environment: UI http://localhost:7101, Open Protocol on 4545.
+
+From source (Node.js 22 or later):
+
 ```
-docker compose up -d --build            # from source, on the plant-floor network
-npm test -w apps/openprotocol-torque                                         # end to end over TCP
+npm ci
+PRESET=fastening-station UI_PORT=7101 npm start     # Open Protocol on 4545 (PROTOCOL_PORT)
+npm test                                            # end to end over TCP
 ```
 
-On a customer PC, install it with the simulator installer (`Install-Torque.cmd`, see [../../install](../../install/README.md)).
+Without `UI_PORT` the UI is on 8080. Other variables: `PROTOCOL_PORT` (4545), `ADVERTISE_HOST` (localhost, what the
+page shows clients), and the core's `PRESET`, `STATE_FILE`, `DEVICE_NAME`.

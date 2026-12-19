@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "visibility": "public",
   "overview": {
-    "tagline": "Part 1 of 2: the Torque controller (Open Protocol) simulator, running in Docker on your own computer. Part 2, its Fuuz package, adds the devices and dashboard.",
+    "tagline": "Part 1 of 2: the Torque controller (Open Protocol) simulator, running on your own computer in the fuuz-sim app. Part 2, its Fuuz package, adds the devices and dashboard.",
     "categories": [
       "Manufacturing"
     ],
@@ -12,14 +12,14 @@
     },
     "description": [
       "A wheel-hub fastening station: a nutrunner on an Open Protocol torque controller.",
-      "This listing is Part 1 of 2: the simulator itself. It runs in Docker on your own computer, speaks its native protocol on ports 7101, 4545, and has its own web page at http://localhost:7101 to watch it run and inject faults. Nothing is installed into Fuuz from this listing.",
+      "This listing is Part 1 of 2: the simulator itself. It runs on your own computer in the fuuz-sim app, speaks its native protocol on ports 7101, 4545, and has its own web page at http://localhost:7101 to watch it run and inject faults. Nothing is installed into Fuuz from this listing.",
       "Part 2 is its Fuuz package, Factory Sim Torque Station (Open Protocol) Package (https://marketplace.fuuz.com/apps/factory-pkg-torque-station-open-protocol). It adds 1 device, 1 device subscription, 6 data flows and 1 screen to your tenant, bound to the device gateway the suite pairs as sims-gateway. Install the simulator first, pair the gateway once, then install the package.",
-      "The Factory Simulation Suite installer and launch panel install only the version Fuuz approved on this listing: the release has to come from the approved commit, and its Docker image is pinned by digest."
+      "The fuuz-sim app installs only the version Fuuz approved on this listing: the release has to come from the approved commit."
     ],
     "highlights": [
       {
         "title": "Runs on your computer",
-        "body": "Docker on Windows, macOS or Linux. Its ports listen on localhost only, and its page at http://localhost:7101 shows it running."
+        "body": "The fuuz-sim app on Windows, macOS or Linux. Its ports listen on localhost only, and its page at http://localhost:7101 shows it running."
       },
       {
         "title": "Equipment that answers like the real thing",
@@ -56,21 +56,21 @@
     "external": false,
     "externalDetail": "",
     "certs": "",
-    "notes": "It holds no credentials. Ports 7101, 4545 listen only on your computer (localhost) by default. The image is pulled from ghcr.io/fuuz-deployment, pinned by digest to the approved release."
+    "notes": "It holds no credentials. Ports 7101, 4545 listen only on your computer (localhost) by default. The fuuz-sim app downloads only the approved release."
   },
   "install": {
     "prerequisites": [
       "A 64-bit Windows 10 or 11, macOS or Linux computer with 8 GB of memory and 10 GB of free disk",
-      "Docker. The installer installs Docker Desktop (Windows, macOS) or Docker Engine (Linux) if you don't have it, and asks first",
+      "Docker, for the Fuuz device gateway (sims-gateway) only: the simulator itself runs in the fuuz-sim app, not in Docker",
       "For Part 2: a Fuuz tenant and a role that allows Gateway Access and installing packages"
     ],
     "steps": [
       {
-        "text": "Windows: download Install-Torque.cmd from the Factory Simulation Suite's latest release (https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/Install-Torque.cmd) and double-click it. macOS or Linux: run curl -fsSL https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.sh | bash -s -- openprotocol-torque",
+        "text": "Install the fuuz-sim app (Factory Simulation Suite) for Windows, macOS or Linux. The installer is not released yet.",
         "image": ""
       },
       {
-        "text": "The installer pulls the approved release, starts the simulator and the shared device gateway, and opens the launch panel at http://localhost:7990. Open Torque Station (Open Protocol) there, or go to http://localhost:7101.",
+        "text": "In the setup wizard, pick Torque controller (Open Protocol), then turn it on in the dashboard. Its page is http://localhost:7101.",
         "image": ""
       },
       {
@@ -78,6 +78,6 @@
         "image": ""
       }
     ],
-    "after": "The launch panel lists Torque Station (Open Protocol) as running and shows Update when Fuuz approves a newer version. After Part 2, Torque Station Dashboard in Fuuz shows live values."
+    "after": "The fuuz-sim dashboard lists Torque controller (Open Protocol) as running and offers an update when Fuuz approves a newer version. After Part 2, Torque Station Dashboard in Fuuz shows live values."
   }
 }
