@@ -20,7 +20,7 @@
   },
   "fuuz": {
     "package": "Plant Sim Torque Station (Open Protocol)",
-    "packageVersion": "1.0.2",
+    "packageVersion": "1.0.3",
     "dashboardRoute": "/simsTorque/plantSimTorqueStationDashboard",
     "devices": [
       "simsTorqueSt10"
