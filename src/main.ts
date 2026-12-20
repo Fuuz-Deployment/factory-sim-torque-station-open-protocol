@@ -1,15 +1,17 @@
 /*
  * Open Protocol torque controller simulator: a fastening station (one nutrunner spindle) that pushes
- * a tightening result (MID 0061) to subscribed clients after every rundown. See src/server/index.mjs.
+ * a tightening result (MID 0061) to subscribed clients after every rundown. See src/server/index.ts.
  */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { startSim } from '@fuuz-sims/sdk';
-import { startServer, SETTINGS_DEFAULTS } from './server/index.mjs';
+import type { SimContext, StartSimOptions, Tag } from '@fuuz-sims/sdk';
+import { startServer, SETTINGS_DEFAULTS } from './server/index.ts';
+import type { TorqueServer } from './server/index.ts';
+import { addressErrors, decodeEnv, settingsErrors } from './server/schemas.ts';
 
-const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const PROTOCOL_PORT = +(process.env.PROTOCOL_PORT || 4545);
-const ADVERTISE = process.env.ADVERTISE_HOST || 'localhost';
+const pkg: { version: string } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const { protocolPort: PROTOCOL_PORT, advertiseHost: ADVERTISE } = decodeEnv(process.env);
 
 export const meta = {
   addressFields: [
@@ -33,20 +35,19 @@ export const meta = {
   notes: 'Open Protocol (ASCII, NUL-terminated, 20-character header). Send MID 0001 to start, MID 0060 to subscribe to tightening results (MID 0061, acknowledge each with MID 0062) and MID 9999 at least every 15 s. Tightenings run while the device is Running and ToolEnabled is true, one every CycleTimeS.'
 };
 
-export function validateAddress(tag) {
-  const a = tag.address || {};
-  const errs = [];
-  if (a.mid !== undefined && a.mid !== '' && !/^\d{4}$/.test(String(a.mid))) { errs.push('mid must be 4 digits, e.g. 0061'); }
-  if (a.param !== undefined && a.param !== '' && !/^\d{2}$/.test(String(a.param))) { errs.push('param must be 2 digits, e.g. 15'); }
-  return errs;
-}
+export function validateAddress(tag: Tag): string[] { return addressErrors(tag.address); }
+export function validateSettings(s: Record<string, unknown>): string[] { return settingsErrors(s); }
 
-export async function main(overrides = {}) {
+export type MainOverrides = Partial<StartSimOptions> & { protocolPort?: number };
+export type MainContext = SimContext & { server: TorqueServer };
+
+export async function main(overrides: MainOverrides = {}): Promise<MainContext> {
   const ctx = await startSim({
     app: { id: 'openprotocol-torque', title: 'Open Protocol torque controller simulator', protocol: 'Open Protocol', version: pkg.version },
     appDir: new URL('..', import.meta.url),
     defaultPreset: 'fastening-station',
     validateAddress,
+    validateSettings,
     meta,
     ...overrides
   });
@@ -55,5 +56,5 @@ export async function main(overrides = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(e => { console.error(e); process.exit(1); });
+  main().catch((e: unknown) => { console.error(e); process.exit(1); });
 }

@@ -35,7 +35,7 @@ the `simsTorqueSt10` TCP socket device, the Edge flows that hold the session (`s
 
 Anything else gets **0004** with the spec's error code (99 unknown MID, 96 already connected, 9 / 10 subscription
 exists / missing, 97 revision not supported or communication not started). Framing and the result layout are in
-[src/server/openprotocol.mjs](src/server/openprotocol.mjs).
+[src/server/openprotocol.ts](src/server/openprotocol.ts).
 
 ## Preset `fastening-station`
 
@@ -56,7 +56,7 @@ Install: the fuuz-sim installer (Factory Simulation Suite) for Windows, macOS an
 Torque controller (Open Protocol) in the setup wizard and turn it on in the dashboard. It starts with
 `install/sim.json`'s environment: UI http://localhost:7101, Open Protocol on 4545.
 
-From source (Node.js 22 or later):
+From source (Node.js 22.18 or later; it runs the TypeScript in `src/` directly and `npm test` type-checks first):
 
 ```
 npm ci

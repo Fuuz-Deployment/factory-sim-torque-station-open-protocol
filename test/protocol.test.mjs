@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
-import { main } from '../src/main.mjs';
-import { frame, split, parseHeader, parse0061, result0061, MID0061_FIELDS } from '../src/server/openprotocol.mjs';
+import { main } from '../src/main.ts';
+import { frame, split, parseHeader, parse0061, result0061, MID0061_FIELDS } from '../src/server/openprotocol.ts';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'op-'));
 let ctx, port, base;

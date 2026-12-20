@@ -28,7 +28,7 @@ gateway (`sims-gateway`) runs in Docker and reaches it on the host at `tcp://hos
 
 ### Run from source (for developers)
 
-Node.js 22 or later:
+Node.js 22.18 or later (it runs the TypeScript in `src/` directly; `npm test` type-checks first):
 
 ```
 npm ci
